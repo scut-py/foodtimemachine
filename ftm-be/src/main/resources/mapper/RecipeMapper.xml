@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dandl.ftm.mapper.RecipeMapper">
+
+
+    <!-- 收藏食谱 -->
+    <insert id="starRecipe" parameterType="com.dandl.ftm.pojo.model.Recipe">
+        INSERT INTO recipes
+        (recipe_name, recipe_foods,recipe_persons, recipe_steps, fridge_recipe_id, created_time, updated_time, is_deleted)
+        VALUES
+            (#{recipeName}, #{recipeFoods},#{recipePersons}, #{recipeSteps}, #{fridgeRecipeId}, NOW(), NOW(), 0)
+    </insert>
+
+    <!-- 删除食谱（逻辑删除） -->
+    <update id="deleteRecipe" parameterType="com.dandl.ftm.pojo.dto.DeleteRecipeDto">
+        UPDATE recipes
+        SET is_deleted = 1, updated_time = NOW()
+        WHERE recipe_name = #{recipeName} AND is_deleted = 0 AND fridge_recipe_id = #{fridgeRecipeId}
+    </update>
+
+    <!-- 查询所有食谱 -->
+    <select id="getAllRecipes" resultType="com.dandl.ftm.pojo.vo.RecipeVO">
+        SELECT recipe_name, recipe_foods,recipe_persons, recipe_steps
+        FROM recipes
+        WHERE is_deleted = 0 AND fridge_recipe_id = #{fridgeId}
+    </select>
+</mapper>

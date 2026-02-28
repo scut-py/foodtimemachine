@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dandl.ftm.mapper.FoodMapper">
+
+    <insert id="addFood" parameterType="com.dandl.ftm.pojo.dto.AddFoodDto">
+        INSERT INTO foods
+        (food_name, food_freshness, food_source, food_ingredient, food_image_url,food_encode_url,fridge_food_id,created_time, updated_time, is_deleted)
+        VALUES
+            (#{foodName}, #{foodFreshness}, #{foodSource}, #{foodIngredient}, #{foodImageUrl},#{foodEncodeUrl},#{fridgeFoodId}, NOW(), NOW(), 0)
+    </insert>
+
+    <select id="getAllFoods" resultType="com.dandl.ftm.pojo.vo.FoodVO">
+        SELECT food_name, food_freshness, food_image_url
+        FROM foods
+        WHERE is_deleted = 0 AND fridge_food_id = #{fridgeId}
+    </select>
+
+    <select id="getAllFoodsName" resultType="com.dandl.ftm.pojo.vo.FoodNameVO">
+        SELECT food_name
+        FROM foods
+        WHERE is_deleted = 0 AND fridge_food_id = #{fridgeId}
+    </select>
+
+     <!-- 查询特定食物 -->
+    <select id="getSomeFoods" parameterType="com.dandl.ftm.pojo.dto.FindFoodDto" resultType="com.dandl.ftm.pojo.vo.FindFoodVO">
+        SELECT food_name, food_freshness, food_source, food_ingredient,created_time, updated_time
+        FROM foods
+        WHERE is_deleted = 0 AND fridge_food_id = #{fridgeFoodId}
+        AND food_name = #{foodName}
+    </select>
+
+    <!-- 更新食物信息 -->
+    <update id="updateFood" parameterType="com.dandl.ftm.pojo.dto.UpdateFoodDto">
+        UPDATE foods
+        <set>
+            <if test="foodFreshness != null and foodFreshness gte 1 and foodFreshness lte 5">
+                food_freshness = #{foodFreshness},
+            </if>
+            <if test="foodSource != null and foodSource != ''">
+                food_source = #{foodSource},
+            </if>
+            <if test="foodIngredient != null and foodIngredient != ''">
+                food_ingredient = #{foodIngredient},
+            </if>
+            updated_time = NOW()
+        </set>
+        WHERE food_name = #{foodName} AND is_deleted = 0 AND fridge_food_id = #{fridgeFoodId}
+    </update>
+
+    <!-- 删除食物（逻辑删除） -->
+    <update id="deleteFood" parameterType="com.dandl.ftm.pojo.dto.DeleteFoodDto">
+        UPDATE foods
+        SET is_deleted = 1, updated_time = NOW()
+        WHERE food_name = #{foodName} AND is_deleted = 0 AND fridge_food_id = #{fridgeFoodId}
+    </update>
+</mapper>

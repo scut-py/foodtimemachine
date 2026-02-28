@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dandl.ftm.mapper.PersonMapper">
+
+    <!-- 添加人员 -->
+    <insert id="addPerson" parameterType="com.dandl.ftm.pojo.model.Person">
+        INSERT INTO persons
+        (person_name, person_age, person_food_cant_eat, fridge_person_id, created_time, updated_time, is_deleted)
+        VALUES
+            (#{personName}, #{personAge}, #{personFoodCantEat}, #{fridgePersonId}, NOW(), NOW(), 0)
+    </insert>
+
+    <!-- 修改人员信息 -->
+    <update id="updatePerson" parameterType="com.dandl.ftm.pojo.model.Person">
+        UPDATE persons
+        <set>
+            <if test="personAge != null">
+                person_age = #{personAge},
+            </if>
+
+            person_food_cant_eat = #{personFoodCantEat},
+
+            updated_time = NOW()
+        </set>
+        WHERE person_name = #{personName} AND is_deleted = 0 AND fridge_person_id = #{fridgePersonId}
+    </update>
+
+    <!-- 删除人员（逻辑删除） -->
+    <update id="deletePerson" parameterType="com.dandl.ftm.pojo.dto.DeletePersonDto">
+        UPDATE persons
+        SET is_deleted = 1, updated_time = NOW()
+        WHERE person_name = #{personName} AND is_deleted = 0 AND fridge_person_id = #{fridgePersonId}
+    </update>
+
+    <!-- 查询所有人员 -->
+    <select id="getAllPersons" resultType="com.dandl.ftm.pojo.vo.PersonVO">
+        SELECT person_name, person_age, person_food_cant_eat
+        FROM persons
+        WHERE is_deleted = 0 AND fridge_person_id = #{fridgeId}
+    </select>
+
+    <!-- 查询多个特定人员 -->
+    <select id="getSomePersons" parameterType="list" resultType="com.dandl.ftm.pojo.vo.PersonVO">
+        SELECT person_name, person_age, person_food_cant_eat
+        FROM persons
+        WHERE is_deleted = 0 AND fridge_person_id = #{fridgeId}
+        AND person_name IN
+        <foreach collection="names" item="name" open="(" separator="," close=")">
+            #{name}
+        </foreach>
+    </select>
+
+</mapper>

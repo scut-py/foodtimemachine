@@ -1,0 +1,47 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/register/index",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    
+	{
+		"path": "pages/forgetPwd/index",
+		"style": {
+			 "navigationStyle": "custom"
+		}
+	},
+	{
+		"path": "pages/food/index",
+		"style": {
+			"navigationStyle": "custom"
+		}
+	},
+	{
+		"path": "pages/person/index",
+		"style": {
+			"navigationStyle": "custom"
+		}
+	},
+	{
+		"path": "pages/recipe/index",
+		"style": {
+			"navigationStyle": "custom"
+		}
+	},
+	{
+		"path": "pages/home/index",
+		"style": {
+			"navigationStyle": "custom"
+		}
+	}
+  ]
+}

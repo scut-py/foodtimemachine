@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dandl.ftm.mapper.FridgeMapper">
+
+    <resultMap id="FridgeResultMap" type="com.dandl.ftm.pojo.model.Fridge">
+        <id property="fridgeId" column="fridge_id" />
+        <result property="fridgeName" column="fridge_name" />
+        <result property="fridgePassword" column="fridge_password" />
+        <result property="fridgeEmail" column="fridge_email" />
+        <result property="createdTime" column="created_time" />
+        <result property="updatedTime" column="updated_time" />
+        <result property="isDeleted" column="is_deleted" />
+    </resultMap>
+
+    <select id="findByEmail" parameterType="String" resultMap="FridgeResultMap">
+        SELECT * FROM fridges WHERE fridge_email = #{email} AND is_deleted = 0
+    </select>
+
+    <select id="findById" parameterType="long" resultMap="FridgeResultMap">
+        SELECT * FROM fridges WHERE fridge_id = #{id} AND is_deleted = 0
+    </select>
+
+    <insert id="insert" parameterType="com.dandl.ftm.pojo.model.Fridge" useGeneratedKeys="true" keyProperty="fridgeId">
+        INSERT INTO fridges (fridge_name, fridge_password, fridge_email, created_time, updated_time, is_deleted)
+        VALUES (#{fridgeName}, #{fridgePassword}, #{fridgeEmail}, NOW(), NOW(), #{isDeleted})
+    </insert>
+
+    <update id="updatePasswordByEmail">
+        UPDATE fridges SET fridge_password = #{password}, updated_time = NOW() WHERE fridge_email = #{email} AND is_deleted = 0
+    </update>
+
+    <update id="softDeleteByEmail">
+        UPDATE fridges SET is_deleted = 1, fridge_email =NULL , updated_time = NOW() WHERE fridge_email = #{email}
+    </update>
+
+    <update id="updateNameById">
+        UPDATE fridges SET fridge_name = #{name}, updated_time = NOW() WHERE fridge_id = #{id} AND is_deleted = 0
+    </update>
+
+</mapper>
